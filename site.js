@@ -48,12 +48,13 @@
     links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting && byId[en.target.id]) {
-          links.forEach(function (a) { a.removeAttribute("aria-current"); });
-          byId[en.target.id].setAttribute("aria-current", "true");
-        }
+        if (!en.isIntersecting) return;
+        links.forEach(function (a) { a.removeAttribute("aria-current"); });
+        if (byId[en.target.id]) byId[en.target.id].setAttribute("aria-current", "true");
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
+    var top = document.getElementById("top");
+    if (top) io.observe(top); // at the top of the page, nothing is highlighted
     Object.keys(byId).forEach(function (id) {
       var s = document.getElementById(id);
       if (s) io.observe(s);
