@@ -1,4 +1,4 @@
-# ndetobatteryrepair.com
+# ndetobatteries.com
 
 Minimal static site for **Ndeto Batteries** — vehicle battery sales, repair, swaps, testing and paid consultation with Bonface Ndeto (35+ years' experience).
 
@@ -9,7 +9,7 @@ No build step: plain HTML, CSS and JS.
 | `index.html` | Home: services, about, consultation, FAQ, contact |
 | `consultation.html` + `booking.js` | Paywalled consultation booking (KES 2,500 via Paystack: M-Pesa or card) |
 | `config.js` | **Edit this**: phone, WhatsApp, email, location, hours, fee, Paystack public key |
-| `CNAME` | (Removed for now) Re-add with `ndetobatteryrepair.com` once the domain is registered |
+| `CNAME` | (Removed for now) Re-add with `ndetobatteries.com` once the domain is registered |
 
 ## Before going live
 
@@ -24,8 +24,8 @@ Booking details (name, phone, date, topic) are attached to each payment and appe
 ## Hosting (GitHub Pages)
 
 1. Pages is on, serving `main` at https://issimonmutunga.github.io/ndeto/ until the domain is registered.
-   When it is: add a `CNAME` file containing `ndetobatteryrepair.com`, then set DNS below.
-2. At your domain registrar, point `ndetobatteryrepair.com`:
+   When it is: add a `CNAME` file containing `ndetobatteries.com`, then set DNS below.
+2. At your domain registrar, point `ndetobatteries.com`:
    - `A` records → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - `CNAME` for `www` → `issimonmutunga.github.io`
 3. Back in Pages settings, tick **Enforce HTTPS** once the certificate is issued.
