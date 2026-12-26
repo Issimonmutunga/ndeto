@@ -1,19 +1,62 @@
-// Fills contact details from config.js into any element with data-contact="…"
+// Shared behaviour for all pages.
 (function () {
   var c = window.NDETO_CONFIG || {};
   var fee = "KES " + Number(c.consultationFeeKES || 2500).toLocaleString("en-KE");
+  var defaultMsg = "Hello Ndeto Batteries, I'd like a quote for ";
 
+  // Contact links and text, filled from config.js
   document.querySelectorAll("[data-contact]").forEach(function (el) {
     var key = el.getAttribute("data-contact");
-    if (key === "phone") { el.href = "tel:" + c.phone; el.textContent = c.phone; }
-    if (key === "whatsapp") {
-      el.href = "https://wa.me/" + c.whatsapp + "?text=" + encodeURIComponent("Hello Ndeto Batteries, I'd like a quote for ");
-      if (!el.dataset.keepText) el.textContent = "Chat on WhatsApp";
+    var keep = !!el.dataset.keepText;
+    if (key === "phone") {
+      el.href = "tel:" + c.phone;
+      if (!keep) el.textContent = c.phone;
     }
-    if (key === "email") { el.href = "mailto:" + c.email; el.textContent = c.email; }
+    if (key === "whatsapp") {
+      el.href = "https://wa.me/" + c.whatsapp + "?text=" + encodeURIComponent(el.dataset.waMsg || defaultMsg);
+      el.target = "_blank";
+      el.rel = "noopener";
+      if (!keep) el.textContent = "Chat on WhatsApp";
+    }
+    if (key === "email") { el.href = "mailto:" + c.email; if (!keep) el.textContent = c.email; }
     if (key === "location") el.textContent = c.location;
     if (key === "hours") el.textContent = c.hours;
   });
   document.querySelectorAll("[data-fee]").forEach(function (el) { el.textContent = fee; });
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  // Mobile menu
+  var toggle = document.querySelector(".menu-toggle");
+  var nav = document.getElementById("nav");
+  if (toggle && nav) {
+    var setOpen = function (open) {
+      document.body.classList.toggle("menu-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    };
+    toggle.addEventListener("click", function () {
+      setOpen(!document.body.classList.contains("menu-open"));
+    });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+  }
+
+  // Highlight the menu link for the section on screen
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.main a[href^="#"]'));
+  if (links.length && "IntersectionObserver" in window) {
+    var byId = {};
+    links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && byId[en.target.id]) {
+          links.forEach(function (a) { a.removeAttribute("aria-current"); });
+          byId[en.target.id].setAttribute("aria-current", "true");
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    Object.keys(byId).forEach(function (id) {
+      var s = document.getElementById(id);
+      if (s) io.observe(s);
+    });
+  }
 })();

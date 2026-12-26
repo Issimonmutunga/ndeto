@@ -9,6 +9,8 @@ window.NDETO_CONFIG = {
 
   // Consultation booking (paywalled)
   consultationFeeKES: 2500,
+  // Days consultations can't be booked: 0 = Sunday … 6 = Saturday. Use [] to allow every day.
+  closedWeekdays: [0],
 
   // Paystack PUBLIC key (starts with pk_live_ or pk_test_). Never put the secret key here.
   // Get it from https://dashboard.paystack.com/#/settings/developers

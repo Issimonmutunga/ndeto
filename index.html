@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafaf7">
   <title>Ndeto Batteries — Vehicle batteries: sales, repair, swaps &amp; consultation</title>
   <meta name="description" content="Vehicle batteries for sale, plus repair, swaps, testing and expert consultation with Bonface Ndeto — 35+ years working with lead-acid, AGM, gel and lithium batteries.">
   <link rel="canonical" href="https://ndetobatteries.com/">
@@ -24,7 +25,8 @@
   }
   </script>
 </head>
-<body>
+<body class="has-quickbar">
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="site">
   <div class="wrap">
@@ -32,18 +34,23 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="18" height="12" rx="2"/><path d="M22 11v4"/><path d="M12 9.5l-2.5 4h4l-2.5 4" stroke="#d97706"/></svg>
       Ndeto Batteries
     </a>
-    <nav class="main">
+    <nav class="main" id="nav" aria-label="Main">
       <a href="#shop">Shop</a>
       <a href="#services">Services</a>
       <a href="#about">About</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
-      <a class="btn" href="consultation.html">Book consultation</a>
     </nav>
+    <div class="header-actions">
+      <a class="btn" href="consultation.html"><span class="long">Book consultation</span><span class="short">Book</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
-<main>
+<main id="main">
 
   <div class="hero">
     <div class="wrap">
@@ -54,6 +61,7 @@
         <a class="btn accent" href="#shop">Buy a battery</a>
         <a class="btn ghost" href="consultation.html">Book a consultation</a>
       </div>
+      <p class="urgent">Battery trouble right now? <a data-contact="phone" data-keep-text="1">Call</a> or <a data-contact="whatsapp" data-keep-text="1" data-wa-msg="Hello Ndeto Batteries, I have a battery problem right now. My vehicle is ">message on WhatsApp</a>.</p>
 
       <div class="stats">
         <div><strong>35+</strong><span>years hands-on experience</span></div>
@@ -75,25 +83,25 @@
           <div class="num">Cars &amp; SUVs</div>
           <h3>Car batteries</h3>
           <p>Maintenance-free, EFB and AGM batteries for saloons, SUVs and pick-ups, including start-stop vehicles.</p>
-          <a class="quote" data-contact="whatsapp" data-keep-text="1">Check availability →</a>
+          <a class="quote" data-contact="whatsapp" data-keep-text="1" data-wa-msg="Hello Ndeto Batteries, I'm interested in a car battery. My vehicle is ">Check availability →</a>
         </article>
         <article class="service">
           <div class="num">Commercial</div>
           <h3>Truck, bus &amp; heavy-duty</h3>
           <p>High-capacity batteries for trucks, buses, matatus, tractors and plant machinery.</p>
-          <a class="quote" data-contact="whatsapp" data-keep-text="1">Check availability →</a>
+          <a class="quote" data-contact="whatsapp" data-keep-text="1" data-wa-msg="Hello Ndeto Batteries, I'm interested in a truck/bus battery. My vehicle is ">Check availability →</a>
         </article>
         <article class="service">
           <div class="num">Two &amp; three wheelers</div>
           <h3>Motorcycle &amp; tuk-tuk</h3>
           <p>Batteries for boda bodas, motorbikes and tuk-tuks, in lead-acid and lithium.</p>
-          <a class="quote" data-contact="whatsapp" data-keep-text="1">Check availability →</a>
+          <a class="quote" data-contact="whatsapp" data-keep-text="1" data-wa-msg="Hello Ndeto Batteries, I'm interested in a motorcycle/tuk-tuk battery. My vehicle is ">Check availability →</a>
         </article>
         <article class="service">
           <div class="num">Lithium</div>
           <h3>Lithium &amp; deep-cycle</h3>
           <p>LiFePO₄ and deep-cycle batteries for upgrades, campers, boats and backup power.</p>
-          <a class="quote" data-contact="whatsapp" data-keep-text="1">Check availability →</a>
+          <a class="quote" data-contact="whatsapp" data-keep-text="1" data-wa-msg="Hello Ndeto Batteries, I'm interested in a lithium/deep-cycle battery. My vehicle is ">Check availability →</a>
         </article>
       </div>
 
@@ -119,7 +127,7 @@
             <li>BMS fault finding &amp; replacement</li>
             <li>Terminal, strap &amp; casing repairs</li>
           </ul>
-          <a class="quote" data-contact="whatsapp" data-keep-text="1">Request a quote →</a>
+          <a class="quote" data-contact="whatsapp" data-keep-text="1" data-wa-msg="Hello Ndeto Batteries, I'm interested in battery repair. My vehicle is ">Request a quote →</a>
         </article>
 
         <article class="service">
@@ -132,7 +140,7 @@
             <li>Lead-acid to lithium upgrades</li>
             <li>Old battery trade-in &amp; safe disposal</li>
           </ul>
-          <a class="quote" data-contact="whatsapp" data-keep-text="1">Request a quote →</a>
+          <a class="quote" data-contact="whatsapp" data-keep-text="1" data-wa-msg="Hello Ndeto Batteries, I'm interested in a battery swap. My vehicle is ">Request a quote →</a>
         </article>
 
         <article class="service">
@@ -145,7 +153,7 @@
             <li>Charging system &amp; alternator checks</li>
             <li>Parasitic drain tracing</li>
           </ul>
-          <a class="quote" data-contact="whatsapp" data-keep-text="1">Request a quote →</a>
+          <a class="quote" data-contact="whatsapp" data-keep-text="1" data-wa-msg="Hello Ndeto Batteries, I'm interested in battery testing. My vehicle is ">Request a quote →</a>
         </article>
 
         <article class="service">
@@ -158,9 +166,15 @@
             <li>Electric &amp; hybrid pack assessment</li>
             <li>Technician training</li>
           </ul>
-          <a class="quote" data-contact="whatsapp" data-keep-text="1">Request a quote →</a>
+          <a class="quote" data-contact="whatsapp" data-keep-text="1" data-wa-msg="Hello Ndeto Batteries, I'm interested in fleet battery support. My vehicle is ">Request a quote →</a>
         </article>
       </div>
+
+      <ol class="steps">
+        <li><b>1. Tell us</b><span>Call or WhatsApp with your vehicle and the problem. A photo of the battery label helps.</span></li>
+        <li><b>2. Get a clear quote</b><span>The battery is tested and you get a price before any work begins.</span></li>
+        <li><b>3. Back on the road</b><span>Repair, replacement or fitting done properly, with your old battery recycled.</span></li>
+      </ol>
 
       <div style="margin-top:48px">
         <p class="eyebrow">Chemistries we work with</p>
@@ -274,9 +288,16 @@
 <footer class="site">
   <div class="wrap">
     <span>© <span data-year></span> Ndeto Batteries · Bonface Ndeto</span>
-    <span>ndetobatteries.com</span>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#shop">Shop</a><a href="#services">Services</a><a href="consultation.html">Consultation</a><a href="#contact">Contact</a>
+    </nav>
   </div>
 </footer>
+
+<div class="quickbar" aria-label="Quick contact">
+  <a data-contact="phone" data-keep-text="1">Call</a>
+  <a data-contact="whatsapp" data-keep-text="1" class="wa">WhatsApp</a>
+</div>
 
 <script src="config.js"></script>
 <script src="site.js"></script>
