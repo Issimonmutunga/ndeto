@@ -25,6 +25,24 @@
   document.querySelectorAll("[data-fee]").forEach(function (el) { el.textContent = fee; });
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
+  // Light / dark switch (the head script sets the starting theme)
+  var root = document.documentElement;
+  var themeBtn = document.querySelector(".theme-toggle");
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  var applyTheme = function (t) {
+    root.setAttribute("data-theme", t);
+    if (themeBtn) themeBtn.setAttribute("aria-label", t === "light" ? "Switch to dark mode" : "Switch to light mode");
+    if (themeMeta) themeMeta.setAttribute("content", t === "light" ? "#f3f2ee" : "#141312");
+  };
+  applyTheme(root.getAttribute("data-theme") || "dark");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      applyTheme(next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+  }
+
   // Mobile menu
   var toggle = document.querySelector(".menu-toggle");
   var nav = document.getElementById("nav");
