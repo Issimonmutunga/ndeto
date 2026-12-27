@@ -1,8 +1,8 @@
 // Site-wide settings. Edit these values — everything else reads from here.
 window.NDETO_CONFIG = {
   // Contact details (replace the placeholders)
-  phone: "+254700000000",          // shown as tap-to-call
-  whatsapp: "254700000000",        // international format, digits only
+  phone: "+254706085240",          // shown as tap-to-call
+  whatsapp: "254706085240",        // international format, digits only
   email: "info@ndetobatteries.com",
   location: "Nairobi, Kenya",
   hours: "Mon–Sat, 8:00–18:00",
