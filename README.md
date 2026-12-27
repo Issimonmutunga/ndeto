@@ -12,6 +12,10 @@ No build step: plain HTML, CSS and JS.
 | `images/logo.svg`, `images/logo-dark.svg` | Wordmark for light and dark backgrounds (the header uses an inline copy that follows the theme) |
 | `robots.txt`, `sitemap.xml` | Search engine files; they take effect once the site is served from ndetobatteries.com |
 | `CNAME` | Custom domain for GitHub Pages: `ndetobatteries.com` |
+| `favicon.ico`, `favicon.svg`, `images/icons/`, `site.webmanifest` | Site icon in browser tabs, Google results and phone home screens |
+| `images/og.png` | Picture shown when a link to the site is shared (WhatsApp, Facebook, X) |
+| `tools/build_sitemap.py` | Rebuilds `sitemap.xml` from the pages |
+| `tools/page-template.html` | Starting point for a new page, with the search tags filled in |
 
 ## Before going live
 
@@ -22,6 +26,25 @@ No build step: plain HTML, CSS and JS.
 Booking details (name, phone, date, topic) are attached to each payment and appear in the Paystack dashboard under Transactions. Paystack also emails the customer a receipt.
 
 > A static site cannot verify payments on a server. If you later want automatic booking records or calendar invites, add a small serverless function that verifies the transaction with Paystack's API or receives its webhook.
+
+## Search results (SEO)
+
+Each page already has what Google uses for its result: a title, a one-line summary, the site icon, the site name ("Ndeto Batteries", from the `WebSite` data on the home page) and business details.
+
+**Adding a page**
+
+1. Copy `tools/page-template.html` to the site root, for example `warranty.html`.
+2. Replace every CAPITALISED placeholder. Keep the title under about 60 characters, ending in "— Ndeto Batteries", and the description to one or two plain sentences of 120–160 characters.
+3. Add a link to the new page in the footer of every page. Google picks the extra links under a result (sitelinks) from pages with clear titles that the site links to everywhere.
+4. Run `python tools/build_sitemap.py`, then commit and push.
+
+**Once the domain works**
+
+1. Open [Google Search Console](https://search.google.com/search-console), add the domain `ndetobatteries.com` and verify it with the TXT record it gives you (add it in HostAfrica's DNS).
+2. Under **Sitemaps**, submit `https://ndetobatteries.com/sitemap.xml`.
+3. Use **URL inspection → Request indexing** on the home page to speed things up.
+
+Google decides when to show the icon and sitelinks; they usually appear a few weeks after the site is indexed and gets visits.
 
 ## Hosting (GitHub Pages)
 
