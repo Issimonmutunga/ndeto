@@ -1,17 +1,18 @@
-/* Theme colours. Solid surfaces (figure) on a plain page (ground).
+/* Theme colours. Quiet surfaces (figure) on one plain page (ground):
+   chrome white in light mode, deep brown-black in dark mode.
    Dark is the default; light comes from the header switch, or from the
    device setting when the switch is unused. */
 :root {
   color-scheme: dark;
-  --bg: #000000;
-  --surface: #1c1c1e;
-  --surface-2: #2c2c2e;
-  --ink: #f5f5f7;
-  --muted: #a1a1a6;
-  --body-text: #d2d2d7;
-  --line: #38383a;
-  --header-bg: rgba(0, 0, 0, 0.72);
-  --field: #2c2c2e;
+  --bg: #0d0a08;
+  --surface: #17120e;
+  --surface-2: #221b15;
+  --ink: #f6efe8;
+  --muted: #a3978b;
+  --body-text: #d8cdc2;
+  --line: #2b231c;
+  --header-bg: rgba(13, 10, 8, 0.78);
+  --field: #221b15;
   --accent: #ff8a1f;
   --accent-soft: rgba(255, 138, 31, 0.14);
   --accent-soft-hover: rgba(255, 138, 31, 0.22);
@@ -20,22 +21,22 @@
   --mint: #30d158;
   --error: #ff6961;
   --hero-art: url("images/hero-bg.svg");
-  --fab-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  --fab-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
   --max: 1040px;
   --radius: 22px;
   --radius-sm: 16px;
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f0f0f2;
-  --surface: #ffffff;
-  --surface-2: #f0f0f2;
+  --bg: #ffffff;
+  --surface: #f5f5f7;
+  --surface-2: #ececef;
   --ink: #1d1d1f;
   --muted: #6e6e73;
   --body-text: #424245;
-  --line: #d2d2d7;
-  --header-bg: rgba(240, 240, 242, 0.8);
-  --field: #f0f0f2;
+  --line: #e3e3e8;
+  --header-bg: rgba(255, 255, 255, 0.82);
+  --field: #ffffff;
   --accent: #c45a00;
   --accent-soft: rgba(214, 102, 0, 0.1);
   --accent-soft-hover: rgba(214, 102, 0, 0.16);
@@ -44,21 +45,21 @@
   --mint: #1f9e4a;
   --error: #c4251c;
   --hero-art: url("images/hero-bg-light.svg");
-  --fab-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+  --fab-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
 }
 /* Without JavaScript, follow the device setting */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
     color-scheme: light;
-    --bg: #f0f0f2;
-    --surface: #ffffff;
-    --surface-2: #f0f0f2;
+    --bg: #ffffff;
+    --surface: #f5f5f7;
+    --surface-2: #ececef;
     --ink: #1d1d1f;
     --muted: #6e6e73;
     --body-text: #424245;
-    --line: #d2d2d7;
-    --header-bg: rgba(240, 240, 242, 0.8);
-    --field: #f0f0f2;
+    --line: #e3e3e8;
+    --header-bg: rgba(255, 255, 255, 0.82);
+    --field: #ffffff;
     --accent: #c45a00;
     --accent-soft: rgba(214, 102, 0, 0.1);
     --accent-soft-hover: rgba(214, 102, 0, 0.16);
@@ -67,7 +68,7 @@
     --mint: #1f9e4a;
     --error: #c4251c;
     --hero-art: url("images/hero-bg-light.svg");
-    --fab-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+    --fab-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
   }
 }
 
@@ -246,8 +247,8 @@ section { padding: 64px 0; }
 .consult { --art: url("images/bg/consult.svg"); }
 .consult::before { border-radius: inherit; }
 .section-head { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; margin-bottom: 28px; align-items: end; }
-.section-head h2 { font-size: 24px; letter-spacing: -0.025em; line-height: 1.15; margin: 0; }
-.section-head h1, .about h1 { font-size: 30px; letter-spacing: -0.03em; line-height: 1.1; margin: 0; }
+.section-head h2 { font-size: 28px; letter-spacing: -0.025em; line-height: 1.15; margin: 0; }
+.section-head h1, .about h1 { font-size: 36px; letter-spacing: -0.03em; line-height: 1.1; margin: 0; }
 .about h1 { margin-bottom: 14px; }
 .crumbs { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
 .crumbs a, .section-head .crumbs a { color: var(--muted); text-decoration: none; }
@@ -342,7 +343,7 @@ section { padding: 64px 0; }
 }
 .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .about > div:last-child { border-radius: var(--radius); padding: 30px; }
-.about h2 { font-size: 24px; letter-spacing: -0.025em; margin: 0 0 16px; line-height: 1.15; }
+.about h2 { font-size: 28px; letter-spacing: -0.025em; margin: 0 0 16px; line-height: 1.15; }
 .about p { color: var(--body-text); font-size: 14px; }
 .timeline { list-style: none; padding: 2px 16px; margin: 22px 0 0; background: var(--bg); border-radius: 14px; }
 .timeline li { display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 10px 0; font-size: 13px; }
@@ -355,7 +356,7 @@ section { padding: 64px 0; }
   display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center;
   border-radius: 28px; padding: 48px;
 }
-.consult h2 { font-size: 24px; letter-spacing: -0.025em; margin: 0 0 12px; line-height: 1.15; }
+.consult h2 { font-size: 28px; letter-spacing: -0.025em; margin: 0 0 12px; line-height: 1.15; }
 .consult p { color: var(--muted); margin: 0; }
 .consult > div:last-child { padding: 28px; border-radius: var(--radius); background: var(--bg); }
 .consult .price { font-size: 32px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
@@ -560,8 +561,8 @@ input[aria-invalid="true"] { border-color: var(--error); }
   .hero h1 { margin-bottom: 14px; }
   .hero p.lead { font-size: 16px; margin-bottom: 22px; }
   .actions .btn { flex: 1 1 100%; text-align: center; padding: 11px 20px; font-size: 15px; }
-  .section-head h2, .about h2, .consult h2 { font-size: 21px; }
-  .section-head h1, .about h1 { font-size: 26px; }
+  .section-head h2, .about h2, .consult h2 { font-size: 24px; }
+  .section-head h1, .about h1 { font-size: 30px; }
   .book h1 { font-size: 26px; }
   .contact-grid { grid-template-columns: 1fr; }
   .contact-tile { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 14px; padding: 16px; }

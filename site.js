@@ -32,7 +32,7 @@
   var applyTheme = function (t) {
     root.setAttribute("data-theme", t);
     if (themeBtn) themeBtn.setAttribute("aria-label", t === "light" ? "Switch to dark mode" : "Switch to light mode");
-    if (themeMeta) themeMeta.setAttribute("content", t === "light" ? "#f3f2ee" : "#141312");
+    if (themeMeta) themeMeta.setAttribute("content", t === "light" ? "#ffffff" : "#0d0a08");
   };
   applyTheme(root.getAttribute("data-theme") || "dark");
   if (themeBtn) {
