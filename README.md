@@ -6,7 +6,8 @@ No build step: plain HTML, CSS and JS.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Home: services, about, consultation, FAQ, contact |
+| `index.html` | Home: overview of batteries, services, about, consultation, FAQ and contact |
+| `batteries.html`, `services.html`, `about.html`, `faq.html`, `contact.html` | One page per main section, linked from the menu and footer of every page |
 | `consultation.html` + `booking.js` | Paywalled consultation booking (KES 2,500 via Paystack: M-Pesa or card) |
 | `config.js` | **Edit this**: phone, WhatsApp, email, location, hours, fee, Paystack public key |
 | `images/logo.svg`, `images/logo-dark.svg` | Wordmark for light and dark backgrounds (the header uses an inline copy that follows the theme) |

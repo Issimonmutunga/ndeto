@@ -247,6 +247,14 @@ section { padding: 64px 0; }
 .consult::before { border-radius: inherit; }
 .section-head { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; margin-bottom: 28px; align-items: end; }
 .section-head h2 { font-size: 24px; letter-spacing: -0.025em; line-height: 1.15; margin: 0; }
+.section-head h1, .about h1 { font-size: 30px; letter-spacing: -0.03em; line-height: 1.1; margin: 0; }
+.about h1 { margin-bottom: 14px; }
+.crumbs { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+.crumbs a, .section-head .crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover, .section-head .crumbs a:hover { color: var(--accent); text-decoration: none; }
+.more { display: inline-block; margin-top: 22px; font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; }
+.more:hover { text-decoration: underline; }
+.steps.steps-4 { grid-template-columns: repeat(4, 1fr); }
 .section-head p { color: var(--muted); margin: 0; max-width: 56ch; }
 .section-head p a { color: var(--accent); text-decoration: none; }
 .section-head p a:hover { text-decoration: underline; }
@@ -511,7 +519,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
     font-size: 16px; font-weight: 600; letter-spacing: -0.01em;
   }
   nav.main a[aria-current] { color: var(--accent); }
-  .steps { grid-template-columns: 1fr; }
+  .steps, .steps.steps-4 { grid-template-columns: 1fr; }
   .urgent { display: none; } /* the floating Call / WhatsApp buttons cover this on phones */
 
   .hero { padding: 16px 0 0; }
@@ -553,6 +561,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
   .hero p.lead { font-size: 16px; margin-bottom: 22px; }
   .actions .btn { flex: 1 1 100%; text-align: center; padding: 11px 20px; font-size: 15px; }
   .section-head h2, .about h2, .consult h2 { font-size: 21px; }
+  .section-head h1, .about h1 { font-size: 26px; }
   .book h1 { font-size: 26px; }
   .contact-grid { grid-template-columns: 1fr; }
   .contact-tile { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 14px; padding: 16px; }
