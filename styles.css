@@ -194,6 +194,13 @@ header .btn { padding: 6px 14px; font-size: 13px; }
   background-repeat: no-repeat;
 }
 .eyebrow { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 14px; }
+/* The line above the headline: italic serif, sentence case */
+.hero .eyebrow {
+  font-family: ui-serif, "New York", Georgia, "Times New Roman", serif;
+  font-style: italic; font-weight: 400;
+  text-transform: none; letter-spacing: 0;
+  font-size: 16px; color: var(--muted);
+}
 .hero h1 {
   font-size: clamp(30px, 4.4vw, 48px);
   line-height: 1.05;
