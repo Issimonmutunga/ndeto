@@ -217,6 +217,25 @@ header .btn { padding: 6px 14px; font-size: 13px; }
 
 /* Sections */
 section { padding: 64px 0; }
+
+/* Subtle line-art backgrounds. The artwork is used as a mask over the
+   text colour, so one file works in both light and dark mode. */
+#shop, #services, #about, #faq, #contact, .consult { position: relative; }
+#shop::before, #services::before, #about::before, #faq::before, #contact::before, .consult::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--ink); opacity: .085;
+  -webkit-mask: var(--art) center / max(100%, 1100px) auto no-repeat;
+  mask: var(--art) center / max(100%, 1100px) auto no-repeat;
+}
+[data-theme="light"] :is(#shop, #services, #about, #faq, #contact, .consult)::before { opacity: .07; }
+#shop > *, #services > *, #about > *, #faq > *, #contact > *, .consult > * { position: relative; }
+#shop { --art: url("images/bg/shop.svg"); }
+#services { --art: url("images/bg/services.svg"); }
+#about { --art: url("images/bg/about.svg"); }
+#faq { --art: url("images/bg/faq.svg"); }
+#contact { --art: url("images/bg/contact.svg"); }
+.consult { --art: url("images/bg/consult.svg"); }
+.consult::before { border-radius: inherit; }
 .section-head { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; margin-bottom: 28px; align-items: end; }
 .section-head h2 { font-size: 24px; letter-spacing: -0.025em; line-height: 1.15; margin: 0; }
 .section-head p { color: var(--muted); margin: 0; max-width: 56ch; }
@@ -499,4 +518,8 @@ input[aria-invalid="true"] { border-color: var(--error); }
   .contact-tile .label { flex-basis: calc(100% - 50px); }
   .contact-tile .value, .contact-tile .sub { flex-basis: 100%; padding-left: 50px; margin-top: -2px; }
   .fab { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+  :is(#shop, #services, #about, #faq, #contact, .consult)::before {
+    -webkit-mask-size: 760px auto; mask-size: 760px auto;
+    -webkit-mask-position: right top; mask-position: right top;
+  }
 }
