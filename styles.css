@@ -251,12 +251,32 @@ section { padding: 64px 0; }
   transition: transform .25s;
 }
 .service:hover { transform: scale(1.01); }
-.service .num {
-  align-self: flex-start;
-  font-size: 11px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums;
-  padding: 3px 10px; border-radius: 999px; background: var(--bg);
+.service h3 { font-size: 17px; letter-spacing: -0.02em; margin: 0 0 4px; }
+
+/* Soft coloured picture in the bottom-right of each card, behind the text */
+.service { isolation: isolate; overflow: hidden; }
+.service::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  right: -14px; bottom: -10px; width: 210px; height: 140px;
+  background: var(--pic) right bottom / contain no-repeat;
+  opacity: .2;
+  transition: opacity .25s, transform .25s;
 }
-.service h3 { font-size: 17px; letter-spacing: -0.02em; margin: 12px 0 4px; }
+[data-theme="light"] .service::before { opacity: .26; }
+.service:hover::before { opacity: .34; transform: translateX(-4px); }
+/* Service cards have a list at the bottom, so their picture sits top-right */
+.pic-repair::before, .pic-swap::before, .pic-testing::before, .pic-fleet::before {
+  top: -8px; bottom: auto; right: -10px; width: 160px; height: 107px;
+  background-position: right top;
+}
+.pic-car { --pic: url("images/cards/car.svg"); }
+.pic-truck { --pic: url("images/cards/truck.svg"); }
+.pic-motorbike { --pic: url("images/cards/motorbike.svg"); }
+.pic-lithium { --pic: url("images/cards/lithium.svg"); }
+.pic-repair { --pic: url("images/cards/repair.svg"); }
+.pic-swap { --pic: url("images/cards/swap.svg"); }
+.pic-testing { --pic: url("images/cards/testing.svg"); }
+.pic-fleet { --pic: url("images/cards/fleet.svg"); }
 .service p { color: var(--muted); margin: 0 0 14px; font-size: 14px; }
 /* Lists sit on the page colour, inset in the card */
 .service ul { margin: 0; padding: 2px 14px; list-style: none; font-size: 13px; background: var(--bg); border-radius: 12px; }
