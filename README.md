@@ -11,7 +11,7 @@ No build step: plain HTML, CSS and JS.
 | `config.js` | **Edit this**: phone, WhatsApp, email, location, hours, fee, Paystack public key |
 | `images/logo.svg`, `images/logo-dark.svg` | Wordmark for light and dark backgrounds (the header uses an inline copy that follows the theme) |
 | `robots.txt`, `sitemap.xml` | Search engine files; they take effect once the site is served from ndetobatteries.com |
-| `CNAME` | (Removed for now) Re-add with `ndetobatteries.com` once the domain is registered |
+| `CNAME` | Custom domain for GitHub Pages: `ndetobatteries.com` |
 
 ## Before going live
 
@@ -25,8 +25,7 @@ Booking details (name, phone, date, topic) are attached to each payment and appe
 
 ## Hosting (GitHub Pages)
 
-1. Pages is on, serving `main` at https://issimonmutunga.github.io/ndeto/ until the domain is registered.
-   When it is: add a `CNAME` file containing `ndetobatteries.com`, then set DNS below.
+1. Pages serves `main`; the `CNAME` file sets the custom domain to `ndetobatteries.com`.
 2. At your domain registrar, point `ndetobatteries.com`:
    - `A` records → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - `CNAME` for `www` → `issimonmutunga.github.io`
