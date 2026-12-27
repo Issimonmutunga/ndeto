@@ -9,6 +9,8 @@ No build step: plain HTML, CSS and JS.
 | `index.html` | Home: services, about, consultation, FAQ, contact |
 | `consultation.html` + `booking.js` | Paywalled consultation booking (KES 2,500 via Paystack: M-Pesa or card) |
 | `config.js` | **Edit this**: phone, WhatsApp, email, location, hours, fee, Paystack public key |
+| `images/logo.svg`, `images/logo-dark.svg` | Wordmark for light and dark backgrounds (the header uses an inline copy that follows the theme) |
+| `robots.txt`, `sitemap.xml` | Search engine files; they take effect once the site is served from ndetobatteries.com |
 | `CNAME` | (Removed for now) Re-add with `ndetobatteries.com` once the domain is registered |
 
 ## Before going live
