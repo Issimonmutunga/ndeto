@@ -48,31 +48,31 @@
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #e6eae8;
+  --bg: #ffffff;
   --ink: #1f2a27;
   --muted: #5b6864;
   --body-text: #34413e;
   --line: rgba(31, 42, 39, 0.09);
-  --glass: rgba(255, 255, 255, 0.52);
-  --glass-strong: rgba(255, 255, 255, 0.78);
-  --glass-edge: rgba(255, 255, 255, 0.85);
-  --glass-shine: rgba(255, 255, 255, 0.55);
-  --glass-shadow: 0 10px 40px -14px rgba(31, 42, 39, 0.25);
+  --glass: rgba(31, 42, 39, 0.03);
+  --glass-strong: rgba(255, 255, 255, 0.92);
+  --glass-edge: rgba(31, 42, 39, 0.10);
+  --glass-shine: rgba(255, 255, 255, 0.7);
+  --glass-shadow: 0 10px 36px -16px rgba(31, 42, 39, 0.18);
   --surface: rgba(31, 42, 39, 0.04);
   --surface-2: rgba(31, 42, 39, 0.07);
-  --header-bg: rgba(230, 234, 232, 0.6);
-  --field: rgba(255, 255, 255, 0.72);
-  /* Yellow is too pale for text on light grey, so text accents go olive */
+  --header-bg: rgba(255, 255, 255, 0.75);
+  --field: rgba(31, 42, 39, 0.04);
+  /* Yellow is too pale for text on white, so text accents go olive */
   --accent: #7d6c00;
   --accent-soft: rgba(245, 220, 60, 0.30);
   --accent-soft-hover: rgba(245, 220, 60, 0.45);
   --accent-line: rgba(125, 108, 0, 0.35);
   --logo-accent: #d1b400;
   --tile: rgba(245, 220, 60, 0.18);
-  --blob-a: rgba(245, 220, 60, 0.28);
-  --blob-b: rgba(150, 170, 160, 0.35);
-  --blob-c: rgba(120, 140, 132, 0.28);
-  --grain: .05;
+  --blob-a: rgba(245, 220, 60, 0.12);
+  --blob-b: rgba(150, 170, 160, 0.10);
+  --blob-c: rgba(120, 140, 132, 0.08);
+  --grain: .03;
   --lime: #6c7a00;
   --mint: #1f9e4a;
   --error: #c4251c;
@@ -82,31 +82,31 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
     color-scheme: light;
-    --bg: #e6eae8;
+    --bg: #ffffff;
     --ink: #1f2a27;
     --muted: #5b6864;
     --body-text: #34413e;
     --line: rgba(31, 42, 39, 0.09);
-    --glass: rgba(255, 255, 255, 0.52);
-    --glass-strong: rgba(255, 255, 255, 0.78);
-    --glass-edge: rgba(255, 255, 255, 0.85);
-    --glass-shine: rgba(255, 255, 255, 0.55);
-    --glass-shadow: 0 10px 40px -14px rgba(31, 42, 39, 0.25);
+    --glass: rgba(31, 42, 39, 0.03);
+    --glass-strong: rgba(255, 255, 255, 0.92);
+    --glass-edge: rgba(31, 42, 39, 0.10);
+    --glass-shine: rgba(255, 255, 255, 0.7);
+    --glass-shadow: 0 10px 36px -16px rgba(31, 42, 39, 0.18);
     --surface: rgba(31, 42, 39, 0.04);
     --surface-2: rgba(31, 42, 39, 0.07);
-    --header-bg: rgba(230, 234, 232, 0.6);
-    --field: rgba(255, 255, 255, 0.72);
-    /* Yellow is too pale for text on light grey, so text accents go olive */
+    --header-bg: rgba(255, 255, 255, 0.75);
+    --field: rgba(31, 42, 39, 0.04);
+    /* Yellow is too pale for text on white, so text accents go olive */
     --accent: #7d6c00;
     --accent-soft: rgba(245, 220, 60, 0.30);
     --accent-soft-hover: rgba(245, 220, 60, 0.45);
     --accent-line: rgba(125, 108, 0, 0.35);
     --logo-accent: #d1b400;
     --tile: rgba(245, 220, 60, 0.18);
-    --blob-a: rgba(245, 220, 60, 0.28);
-    --blob-b: rgba(150, 170, 160, 0.35);
-    --blob-c: rgba(120, 140, 132, 0.28);
-    --grain: .05;
+    --blob-a: rgba(245, 220, 60, 0.12);
+    --blob-b: rgba(150, 170, 160, 0.10);
+    --blob-c: rgba(120, 140, 132, 0.08);
+    --grain: .03;
     --lime: #6c7a00;
     --mint: #1f9e4a;
     --error: #c4251c;
@@ -649,40 +649,30 @@ a.contact-tile:hover { transform: translateY(-4px); border-color: var(--accent-l
 }
 @keyframes ripple { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45); } 60%, 100% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); } }
 
-/* Footer: a slate card with a yellow glow and the name set large.
-   The card keeps its dark colours in both themes. */
-footer.site { padding: 48px 0 28px; font-size: 13px; }
+/* Footer: sits on the page background in the theme's colours,
+   with the name set large and fading into yellow */
+:root { --foot-word-end: rgba(245, 220, 60, .42); }
+:root[data-theme="light"] { --foot-word-end: rgba(209, 180, 0, .55); }
+@media (prefers-color-scheme: light) { :root:not([data-theme]) { --foot-word-end: rgba(209, 180, 0, .55); } }
+footer.site { padding: 56px 0 28px; font-size: 13px; }
 body.landing footer.site { background: var(--bg); }
-.foot-card {
-  position: relative; overflow: hidden; isolation: isolate;
-  border-radius: var(--radius);
-  background: var(--slate); color: var(--hero-ink);
-  border: 1px solid rgba(var(--hero-ink-rgb), .08);
-  box-shadow: var(--glass-shadow);
-  padding: 34px 36px 22px;
-}
-.foot-card::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(60% 85% at 100% 105%, rgba(245, 220, 60, .42), transparent 70%),
-    radial-gradient(45% 70% at 62% 120%, rgba(245, 220, 60, .22), transparent 70%);
-}
+.foot-card { position: relative; padding-top: 34px; border-top: 1px solid var(--line); color: var(--ink); }
 .foot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
 .foot-links { display: grid; grid-auto-flow: column; grid-template-rows: repeat(4, auto); gap: 8px 48px; justify-content: start; }
-.foot-links a { position: relative; justify-self: start; color: var(--hero-ink); text-decoration: none; font-size: 15px; font-weight: 500; transition: color .3s; }
+.foot-links a { position: relative; justify-self: start; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; transition: color .3s; }
 .foot-links a::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px;
-  background: var(--yellow); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease);
+  background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease);
 }
-.foot-links a:hover { color: var(--yellow); }
+.foot-links a:hover { color: var(--accent); }
 .foot-links a:hover::after { transform: scaleX(1); }
-.foot-contact { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; color: rgba(var(--hero-ink-rgb), .72); }
+.foot-contact { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; color: var(--muted); }
 .foot-contact a { color: inherit; text-decoration: none; transition: color .3s; }
-.foot-contact a:hover { color: var(--yellow); }
+.foot-contact a:hover { color: var(--accent); }
 .foot-social { display: flex; gap: 8px; margin-bottom: 12px; }
 .foot-social a {
   width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
-  color: var(--hero-ink); border: 1px solid rgba(var(--hero-ink-rgb), .18);
+  color: var(--ink); border: 1px solid var(--glass-edge);
   transition: background .3s, color .3s, border-color .3s, transform .4s var(--ease);
 }
 .foot-social a[hidden] { display: none; }
@@ -690,18 +680,19 @@ body.landing footer.site { background: var(--bg); }
 .foot-social svg { width: 17px; height: 17px; }
 .foot-word {
   margin: 34px 0 0 -0.04em; line-height: .78; white-space: nowrap; user-select: none;
-  font-size: clamp(96px, 26vw, 330px); font-weight: 800; letter-spacing: -0.055em;
-  background: linear-gradient(180deg, rgba(var(--hero-ink-rgb), .05) 0%, rgba(245, 220, 60, .42) 100%);
+  font-size: clamp(56px, 25vw, 350px); font-weight: 800; letter-spacing: -0.055em;
+  background: linear-gradient(180deg, rgba(128, 140, 136, .06) 0%, var(--foot-word-end) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: blur(1.5px);
 }
 .foot-base {
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px;
-  margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(var(--hero-ink-rgb), .12);
-  font-size: 12px; color: rgba(var(--hero-ink-rgb), .78);
+  margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line);
+  font-size: 12px; color: var(--muted);
 }
-.foot-base a { color: var(--hero-ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(245, 220, 60, .6); transition: color .3s; }
-.foot-base a:hover { color: var(--yellow); }
+.foot-credit { color: var(--muted); opacity: .75; text-decoration: none; letter-spacing: .01em; transition: opacity .3s, color .3s; }
+.foot-credit span { color: var(--accent); }
+.foot-credit:hover { opacity: 1; }
 
 /* Booking page */
 .book { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; padding: 56px 0 72px; }
@@ -823,7 +814,6 @@ input[aria-invalid="true"] { border-color: var(--error); }
   form.booking .two { grid-template-columns: 1fr; }
   footer.site { padding-bottom: 96px; }
   body.menu-open header.site, body.landing.menu-open header.site { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; transition: none; }
-  .foot-card { padding: 28px 24px 18px; }
   .foot-top { flex-direction: column; gap: 26px; }
   .foot-links { grid-template-rows: repeat(4, auto); gap: 10px 40px; }
   .foot-contact { align-items: flex-start; text-align: left; }
