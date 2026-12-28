@@ -32,7 +32,7 @@
   var applyTheme = function (t) {
     root.setAttribute("data-theme", t);
     if (themeBtn) themeBtn.setAttribute("aria-label", t === "light" ? "Switch to dark mode" : "Switch to light mode");
-    if (themeMeta) themeMeta.setAttribute("content", t === "light" ? "#f7f5f2" : "#0d0a08");
+    if (themeMeta) themeMeta.setAttribute("content", t === "light" ? "#e6eae8" : "#1e2725");
   };
   applyTheme(root.getAttribute("data-theme") || "dark");
   if (themeBtn) {
@@ -103,10 +103,9 @@
 
   // Landing: the header sits on the photo, and turns to glass after it
   if (document.body.classList.contains("landing")) {
-    var hero = document.querySelector(".cine");
+    // Glass as soon as anything scrolls under it, so the logo never sits on text
     var onScroll = function () {
-      var edge = hero ? hero.offsetHeight - 80 : 40;
-      document.body.classList.toggle("scrolled", window.scrollY > edge);
+      document.body.classList.toggle("scrolled", window.scrollY > 8);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
