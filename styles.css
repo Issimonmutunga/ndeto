@@ -439,10 +439,8 @@ body.landing.scrolled header.site {
 .strip-label {
   display: block; margin-top: 18px; text-align: center;
   font-size: clamp(18px, 1.9vw, 22px); font-weight: 600; letter-spacing: -0.02em;
-  transition: color .3s;
+  color: var(--accent);
 }
-.strip-label::first-letter { color: var(--accent); }
-.strip:hover .strip-label { color: var(--accent); }
 .split-text { max-width: 52ch; margin: 64px auto 0; text-align: center; color: var(--muted); font-size: 14px; }
 
 /* Before the panels arrive they sit flat, as one picture, then part */
