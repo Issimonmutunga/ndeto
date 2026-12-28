@@ -32,7 +32,7 @@
   var applyTheme = function (t) {
     root.setAttribute("data-theme", t);
     if (themeBtn) themeBtn.setAttribute("aria-label", t === "light" ? "Switch to dark mode" : "Switch to light mode");
-    if (themeMeta) themeMeta.setAttribute("content", t === "light" ? "#ffffff" : "#0d0a08");
+    if (themeMeta) themeMeta.setAttribute("content", t === "light" ? "#f7f5f2" : "#0d0a08");
   };
   applyTheme(root.getAttribute("data-theme") || "dark");
   if (themeBtn) {
@@ -57,6 +57,59 @@
     });
     nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+  }
+
+  // Soft reveal as blocks scroll into view (skipped for reduced motion)
+  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calm && "IntersectionObserver" in window) {
+    var items = document.querySelectorAll(
+      "main .section-head, main .service, main .steps li, main .contact-tile, main details, " +
+      "main .consult, main .portrait, main .about > div, main .book > *, main .chips, main .more"
+    );
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        el.classList.add("in");
+        seen.unobserve(el);
+        // Once settled, hand the element back to its own hover transitions
+        setTimeout(function () {
+          el.classList.remove("reveal", "in");
+          el.style.transitionDelay = "";
+        }, 1400);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    Array.prototype.forEach.call(items, function (el) {
+      // Siblings in a grid arrive one after another
+      var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.style.transitionDelay = Math.min(i, 5) * 70 + "ms";
+      el.classList.add("reveal");
+      seen.observe(el);
+    });
+  }
+
+  // Landing: the photo splits into panels when its section arrives
+  var split = document.querySelector(".split");
+  if (split) {
+    if (calm || !("IntersectionObserver" in window)) {
+      split.classList.add("in");
+    } else {
+      var splitIo = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { split.classList.add("in"); splitIo.disconnect(); }
+      }, { threshold: 0.18 });
+      splitIo.observe(split);
+    }
+  }
+
+  // Landing: the header sits on the photo, and turns to glass after it
+  if (document.body.classList.contains("landing")) {
+    var hero = document.querySelector(".cine");
+    var onScroll = function () {
+      var edge = hero ? hero.offsetHeight - 80 : 40;
+      document.body.classList.toggle("scrolled", window.scrollY > edge);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
   }
 
   // Highlight the menu link for the section on screen
