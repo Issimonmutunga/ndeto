@@ -3,7 +3,7 @@
   "short_name": "Ndeto",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#f0f0f2",
+  "background_color": "#e6eae8",
   "theme_color": "#1e2725",
   "icons": [
     {
