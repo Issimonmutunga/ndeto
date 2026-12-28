@@ -177,10 +177,15 @@ a { color: inherit; }
 /* Header */
 header.site {
   position: sticky; top: 0; z-index: 10;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background .5s, border-color .5s, -webkit-backdrop-filter .5s, backdrop-filter .5s;
+}
+body.scrolled header.site {
   background: var(--header-bg);
   -webkit-backdrop-filter: saturate(160%) blur(22px);
   backdrop-filter: saturate(160%) blur(22px);
-  border-bottom: 1px solid var(--line);
+  border-bottom-color: var(--line);
 }
 header.site .wrap {
   display: flex; align-items: center; justify-content: space-between;
@@ -321,9 +326,9 @@ body.landing header.site {
   -webkit-backdrop-filter: none; backdrop-filter: none;
   transition: background .5s, border-color .5s, -webkit-backdrop-filter .5s, backdrop-filter .5s;
 }
-body.landing:not(.scrolled) header.site { --bg: var(--slate); --logo-accent: var(--yellow); }
-body.landing:not(.scrolled) header.site .brand,
-body.landing:not(.scrolled) header.site .theme-toggle { color: var(--hero-ink); }
+body.landing:not(.scrolled):not(.menu-open) header.site { --bg: var(--slate); --logo-accent: var(--yellow); --ink: var(--hero-ink); --muted: rgba(var(--hero-ink-rgb), .72); --accent: var(--yellow); }
+body.landing:not(.scrolled):not(.menu-open) header.site .brand,
+body.landing:not(.scrolled):not(.menu-open) header.site .theme-toggle { color: var(--hero-ink); }
 body.landing.scrolled header.site {
   background: var(--header-bg); border-bottom-color: var(--line);
   -webkit-backdrop-filter: saturate(160%) blur(22px); backdrop-filter: saturate(160%) blur(22px);
@@ -452,8 +457,6 @@ body.landing.scrolled header.site {
 .js .split-head { transition-delay: 0s; }
 .js .split.in .split-text, .js .split.in .split-head { opacity: 1; transform: none; }
 
-/* Landing footer links */
-body.landing footer.site { background: var(--bg); }
 
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
@@ -646,37 +649,59 @@ a.contact-tile:hover { transform: translateY(-4px); border-color: var(--accent-l
 }
 @keyframes ripple { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45); } 60%, 100% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); } }
 
-/* Footer: the site's map lives here */
-footer.site { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 12px; }
-footer.site .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
-.foot-links { display: flex; gap: 6px 20px; flex-wrap: wrap; }
-.foot-links a { position: relative; text-decoration: none; transition: color .3s; }
+/* Footer: a slate card with a yellow glow and the name set large.
+   The card keeps its dark colours in both themes. */
+footer.site { padding: 48px 0 28px; font-size: 13px; }
+body.landing footer.site { background: var(--bg); }
+.foot-card {
+  position: relative; overflow: hidden; isolation: isolate;
+  border-radius: var(--radius);
+  background: var(--slate); color: var(--hero-ink);
+  border: 1px solid rgba(var(--hero-ink-rgb), .08);
+  box-shadow: var(--glass-shadow);
+  padding: 34px 36px 22px;
+}
+.foot-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60% 85% at 100% 105%, rgba(245, 220, 60, .42), transparent 70%),
+    radial-gradient(45% 70% at 62% 120%, rgba(245, 220, 60, .22), transparent 70%);
+}
+.foot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
+.foot-links { display: grid; grid-auto-flow: column; grid-template-rows: repeat(4, auto); gap: 8px 48px; justify-content: start; }
+.foot-links a { position: relative; justify-self: start; color: var(--hero-ink); text-decoration: none; font-size: 15px; font-weight: 500; transition: color .3s; }
 .foot-links a::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px;
-  background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease);
+  background: var(--yellow); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease);
 }
-.foot-links a:hover { color: var(--ink); }
+.foot-links a:hover { color: var(--yellow); }
 .foot-links a:hover::after { transform: scaleX(1); }
-
-/* Landing footer: links are the navigation, so they get room */
-body.landing footer.site {
-  border-top: 0; padding: 0 0 30px;
+.foot-contact { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; color: rgba(var(--hero-ink-rgb), .72); }
+.foot-contact a { color: inherit; text-decoration: none; transition: color .3s; }
+.foot-contact a:hover { color: var(--yellow); }
+.foot-social { display: flex; gap: 8px; margin-bottom: 12px; }
+.foot-social a {
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  color: var(--hero-ink); border: 1px solid rgba(var(--hero-ink-rgb), .18);
+  transition: background .3s, color .3s, border-color .3s, transform .4s var(--ease);
 }
-body.landing footer.site .wrap {
-  flex-direction: column; align-items: stretch; gap: 22px;
-  padding-top: 24px; border-top: 1px solid var(--line);
+.foot-social a[hidden] { display: none; }
+.foot-social a:hover { background: var(--yellow); border-color: var(--yellow); color: var(--on-yellow); transform: translateY(-2px); }
+.foot-social svg { width: 17px; height: 17px; }
+.foot-word {
+  margin: 34px 0 0 -0.04em; line-height: .78; white-space: nowrap; user-select: none;
+  font-size: clamp(96px, 26vw, 330px); font-weight: 800; letter-spacing: -0.055em;
+  background: linear-gradient(180deg, rgba(var(--hero-ink-rgb), .05) 0%, rgba(245, 220, 60, .42) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: blur(1.5px);
 }
-body.landing .foot-links { gap: 10px; }
-body.landing .foot-links a {
-  font-size: 14px; color: var(--ink);
-  padding: 9px 18px; border-radius: 999px;
-  background: var(--glass); border: 1px solid var(--glass-edge);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-  transition: transform .5s var(--ease), border-color .3s, color .3s;
+.foot-base {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px;
+  margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(var(--hero-ink-rgb), .12);
+  font-size: 12px; color: rgba(var(--hero-ink-rgb), .78);
 }
-body.landing .foot-links a::after { display: none; }
-body.landing .foot-links a:hover { transform: translateY(-2px); border-color: var(--accent-line); color: var(--accent); }
-body.landing .foot-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-right: 76px; }
+.foot-base a { color: var(--hero-ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(245, 220, 60, .6); transition: color .3s; }
+.foot-base a:hover { color: var(--yellow); }
 
 /* Booking page */
 .book { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; padding: 56px 0 72px; }
@@ -797,7 +822,12 @@ input[aria-invalid="true"] { border-color: var(--error); }
   form.booking, #success { padding: 20px; }
   form.booking .two { grid-template-columns: 1fr; }
   footer.site { padding-bottom: 96px; }
-  body.landing footer.site { padding-bottom: 96px; }
+  body.menu-open header.site, body.landing.menu-open header.site { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; transition: none; }
+  .foot-card { padding: 28px 24px 18px; }
+  .foot-top { flex-direction: column; gap: 26px; }
+  .foot-links { grid-template-rows: repeat(4, auto); gap: 10px 40px; }
+  .foot-contact { align-items: flex-start; text-align: left; }
+  .foot-social { order: 3; margin: 10px 0 0; }
   .cine-rail { gap: 18px; }
   .cine .urgent { display: none; }
   .strips { grid-template-columns: repeat(2, 1fr); gap: 14px; }
@@ -829,7 +859,6 @@ input[aria-invalid="true"] { border-color: var(--error); }
   .fab { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
   .cine h1 { font-size: clamp(44px, 13vw, 64px); }
   .split { padding: 64px 0; }
-  body.landing .foot-links a { padding: 8px 14px; font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

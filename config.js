@@ -7,6 +7,15 @@ window.NDETO_CONFIG = {
   location: "Nairobi, Kenya",
   hours: "Mon–Sat, 8:00–18:00",
 
+  // Social pages: paste full links, e.g. "https://instagram.com/ndetobatteries".
+  // Empty ones stay hidden in the footer; WhatsApp always shows, from the number above.
+  social: {
+    instagram: "",
+    facebook: "",
+    tiktok: "",
+    x: ""
+  },
+
   // Consultation booking (paywalled)
   consultationFeeKES: 2500,
   // Days consultations can't be booked: 0 = Sunday … 6 = Saturday. Use [] to allow every day.

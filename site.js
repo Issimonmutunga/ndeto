@@ -22,6 +22,12 @@
     if (key === "location") el.textContent = c.location;
     if (key === "hours") el.textContent = c.hours;
   });
+  var social = c.social || {};
+  document.querySelectorAll("[data-social]").forEach(function (el) {
+    var url = social[el.getAttribute("data-social")];
+    if (!url) return;
+    el.href = url; el.target = "_blank"; el.rel = "noopener"; el.hidden = false;
+  });
   document.querySelectorAll("[data-fee]").forEach(function (el) { el.textContent = fee; });
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
@@ -101,15 +107,13 @@
     }
   }
 
-  // Landing: the header sits on the photo, and turns to glass after it
-  if (document.body.classList.contains("landing")) {
-    // Glass as soon as anything scrolls under it, so the logo never sits on text
-    var onScroll = function () {
-      document.body.classList.toggle("scrolled", window.scrollY > 8);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  }
+  // The header is clear at the top of every page, and turns to glass
+  // as soon as anything scrolls under it, so the links never sit on text
+  var onScroll = function () {
+    document.body.classList.toggle("scrolled", window.scrollY > 8);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
   // Highlight the menu link for the section on screen
   var links = Array.prototype.slice.call(document.querySelectorAll('nav.main a[href^="#"]'));
